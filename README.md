@@ -38,11 +38,22 @@ Open **Test Data** to download the original seed JSON, export the current browse
 
 ## Deploy to Vercel
 
-1. Import this repository in Vercel.
-2. Select **Vite** (or let Vercel detect the project).
-3. Keep the build command as `npm run build`.
-4. Keep the output directory as `dist`.
-5. Deploy. `vercel.json` supplies the SPA fallback for nested routes.
+### Git-based deployment
+
+1. Import `adityash8997/trustsaathi` in the Vercel dashboard.
+2. Select **Vite** as the framework preset if it is not detected automatically.
+3. Keep the project root at the repository root.
+4. The checked-in `vercel.json` selects Node.js 22.12+, runs `npm ci` and `npm run build`, publishes `dist`, and rewrites client-side routes to the app entry point.
+5. Deploy. Direct navigation and refreshes on routes such as `/invoices` and `/review/INV-1001` are supported.
+
+### Vercel CLI
+
+```bash
+npx vercel
+npx vercel --prod
+```
+
+The first command links the local project to a Vercel project; the second deploys the production build. No secrets or environment variables are required.
 
 No login, environment variables, serverless functions or database are required.
 
