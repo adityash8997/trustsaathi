@@ -11,6 +11,14 @@ export type Confidence = 'High Confidence' | 'Needs Review' | 'Unreadable';
 export type VerificationStatus = 'Verified' | 'Pending' | 'Conflict' | 'Unreadable';
 export type ExceptionSeverity = 'Critical' | 'Needs Review' | 'Informational';
 export type ResolutionStatus = 'Open' | 'Resolved' | 'Clarification Requested';
+export type DemoScenario = 'High Confidence' | 'Low Confidence' | 'Conflict' | 'Human Override' | 'High Value' | 'Duplicate Candidate' | 'Missing Data' | 'Slow Processing';
+
+export interface AppSettings {
+  organizationName: string;
+  reviewerName: string;
+  defaultCurrency: 'INR' | 'USD' | 'EUR' | 'GBP';
+  approvalThreshold: number;
+}
 
 export interface ExtractedField {
   key: string;
@@ -34,6 +42,16 @@ export interface InvoiceException {
   difference: string;
   status: ResolutionStatus;
   suggestedAction: string;
+  evidenceDocumentKey?: string;
+}
+
+export interface PurchaseOrderEvidence {
+  id: string;
+  vendorName: string;
+  currency: string;
+  total: number;
+  lines: Array<{ description: string; quantity: number; unitPrice: number }>;
+  documentKey?: string;
 }
 
 export interface Invoice {
@@ -45,8 +63,12 @@ export interface Invoice {
   total: number;
   status: InvoiceStatus;
   extractionStatus: 'Processing' | 'Extracted' | 'Needs Review';
-  scenario: 'High Confidence' | 'Low Confidence' | 'Conflict' | 'Human Override' | 'High Value';
+  scenario: DemoScenario;
   sourceDocument: string;
+  purchaseOrder?: PurchaseOrderEvidence;
+  origin?: 'demo' | 'upload';
+  uploadFingerprint?: string;
+  documentKey?: string;
   fields: ExtractedField[];
   exceptions: InvoiceException[];
   recommendation: string;
@@ -65,4 +87,6 @@ export interface AuditEvent {
   reason: string;
   timestamp: string;
   evidence: string;
+  relatedExceptionId?: string;
+  relatedApprovalId?: string;
 }

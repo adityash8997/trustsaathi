@@ -1,14 +1,15 @@
 # TrustLayer
 
-TrustLayer is a frontend-only, evidence-first invoice review copilot prototype for the AntBox Product Intern assignment. It demonstrates invoice extraction, evidence-linked review, exception handling, human approvals and an append-only local audit history.
+TrustLayer is a frontend-only, evidence-first invoice review copilot prototype for the AntBox Product Intern assignment. Reviewers can inspect synthetic scenarios, correct extracted values, resolve evidence-backed exceptions, set a human approval threshold, make reasoned decisions and inspect the resulting local audit history.
 
 ## Technology
 
 - React + TypeScript + Vite
 - React Router
 - Lucide icons
-- Browser local storage for synthetic invoices and audit events
-- Deterministic mock extraction; no external AI service or backend
+- Browser local storage for invoices, settings and audit events; IndexedDB for uploaded PDF/image documents
+- Deterministic validation rules; uploaded documents are **not** processed by OCR or a real AI service
+- No external backend, authentication or payment integration
 
 ## Run locally
 
@@ -19,10 +20,14 @@ npm run dev
 
 Open the local URL printed by Vite (normally `http://localhost:5173`).
 
+Node.js 22.12 or newer is required.
+
 ## Build and preview
 
 ```bash
 npm run build
+npm test
+npm run lint
 npm run preview
 ```
 
@@ -34,7 +39,9 @@ Open the landing page and select **Try Demo** or **Get Started**. The eight-step
 
 ## Demo data
 
-Open **Test Data** to download the original seed JSON, export the current browser state, import a schema-validated JSON export, or reset the local dataset after confirmation. All records are synthetic.
+Open **Test Data** to download the sample JSON, export the current browser state, import a schema-validated JSON export, or reset synthetic demo records after confirmation. Reset preserves user-uploaded invoice records and their audit events. Uploaded source files remain in browser-local IndexedDB and are not embedded in JSON exports.
+
+The settings page changes the reviewer display name, default currency and approval threshold. Invoices in another currency are flagged; the prototype does not apply exchange rates. Seeded sample records are synthetic, and the audit log starts empty so it does not claim that demo actions already occurred.
 
 ## Deploy to Vercel
 
@@ -60,6 +67,7 @@ No login, environment variables, serverless functions or database are required.
 ## Prototype limitations
 
 - Uploaded documents use a deterministic manual-review fallback; this prototype does not run OCR.
-- Local storage is browser/device-local and is not a production database.
+- Browser storage is device-local and is not a production database. Clearing browser storage removes local records and uploaded files.
+- There is no authentication, role enforcement, server-side persistence or immutable/central audit infrastructure.
 - Approval is only for a next workflow stage. No payment or external financial action can be performed.
 - GST fields are illustrative and do not represent a compliance validation.
